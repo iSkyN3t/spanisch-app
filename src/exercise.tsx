@@ -195,9 +195,9 @@ function Order({ ex, locked, onDone }: { ex: Extract<Exercise, { type: 'order' }
   const [chosen, setChosen] = useState<number[]>([])
   const sentence = chosen.map((i) => tokens.find((x) => x.i === i)!.t).join(' ')
   const submit = () => {
-    const { verdict } = check(sentence, [ex.es])
+    const { verdict } = check(sentence, [ex.es, ...(ex.alt ?? [])])
     const ok = verdict === 'correct'
-    if (ok) sayEs(ex.es)
+    if (ok) sayEs(sentence)
     onDone({ correct: ok, given: sentence, expected: ex.es })
   }
   return (

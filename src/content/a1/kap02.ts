@@ -14,7 +14,7 @@ const kap: Chapter = {
     {
       id: 'a1k02-l1',
       title: '¿A qué te dedicas?',
-      goal: 'Nach dieser Lektion kannst du nach dem Beruf fragen, deinen Beruf nennen und erkennst, ob ein Nomen männlich oder weiblich ist.',
+      goal: 'Nach dieser Lektion kannst du nach dem Beruf fragen, deinen Beruf nennen und erkennen, ob ein Nomen männlich oder weiblich ist.',
       minutes: 50,
       kind: 'lesson',
       steps: [
@@ -220,7 +220,7 @@ const kap: Chapter = {
                 ['‑o', 'meist männlich', 'el médico, el amigo'],
                 ['‑a', 'meist weiblich', 'la médica, la señora'],
                 ['‑or', 'meist männlich', 'el profesor'],
-                ['‑ión, ‑dad', 'weiblich', 'la profesión, la ciudad'],
+                ['‑ión, ‑dad', 'fast immer weiblich', 'la profesión, la ciudad'],
                 ['‑e oder Konsonant', 'beides möglich – mitlernen', 'el nombre, la noche'],
               ],
             },
@@ -598,7 +598,7 @@ const kap: Chapter = {
               id: 'a1k02-colegio',
               es: 'el colegio',
               de: 'die Schule',
-              note: 'Grundschule und weiterführende Schule',
+              note: 'v. a. Grundschule, auch Privatschule; die staatliche weiterführende Schule heißt el instituto.',
               example: { es: 'Es un colegio alemán de Palma.', de: 'Das ist eine deutsche Schule in Palma.' },
             },
             {
@@ -1061,11 +1061,11 @@ const kap: Chapter = {
           blocks: [
             {
               kind: 'p',
-              text: 'Bisher kennst du nur ein Verb: ser. Jetzt kommen die Verben auf **‑ar** dazu – die größte und regelmäßigste Verbgruppe des Spanischen. Mit trabajar, hablar und estudiar kannst du sagen, wo du arbeitest, was du studierst und welche Sprachen du sprichst.',
+              text: 'Bisher hast du vor allem ein Verb konjugiert: ser. Jetzt kommen die Verben auf **‑ar** dazu – die größte und regelmäßigste Verbgruppe des Spanischen. Mit trabajar, hablar und estudiar kannst du sagen, wo du arbeitest, was du studierst und welche Sprachen du sprichst.',
             },
             {
               kind: 'p',
-              text: 'Außerdem lernst du, Sätze zu verneinen – ganz einfach mit **no** vor dem Verb. Und du erfährst, warum du auf Mallorca nicht nur Spanisch hörst.',
+              text: 'Außerdem wendest du die Verneinung mit **no** vor dem Verb, die du aus Kapitel 1 kennst, auf die neuen Verben an. Und du erfährst, warum du auf Mallorca nicht nur Spanisch hörst.',
             },
           ],
         },
@@ -1465,7 +1465,14 @@ const kap: Chapter = {
               id: 'p18',
               type: 'translate',
               prompt: 'Ich spreche ein bisschen Spanisch.',
-              answers: ['Hablo un poco de español', 'Yo hablo un poco de español', 'Hablo un poco español', 'Yo hablo un poco español'],
+              answers: [
+                'Hablo un poco de español',
+                'Yo hablo un poco de español',
+                'Hablo un poco español',
+                'Yo hablo un poco español',
+                'Hablo un poco de castellano',
+                'Yo hablo un poco de castellano',
+              ],
             },
             {
               id: 'p19',
@@ -1555,7 +1562,17 @@ const kap: Chapter = {
               id: 't8',
               type: 'translate',
               prompt: 'Wir lernen Spanisch.',
-              answers: ['Estudiamos español', 'Nosotros estudiamos español', 'Nosotras estudiamos español'],
+              answers: [
+                'Estudiamos español',
+                'Nosotros estudiamos español',
+                'Nosotras estudiamos español',
+                'Estudiamos castellano',
+                'Nosotros estudiamos castellano',
+                'Nosotras estudiamos castellano',
+                'Aprendemos español',
+                'Nosotros aprendemos español',
+                'Nosotras aprendemos español',
+              ],
             },
             {
               id: 't9',
@@ -1988,6 +2005,7 @@ const kap: Chapter = {
               es: 'Mando un correo a la oficina.',
               de: 'Ich schicke eine E-Mail ans Büro.',
               extra: ['mandas'],
+              alt: ['Mando a la oficina un correo.'],
             },
             {
               id: 'p14',
@@ -2040,6 +2058,9 @@ const kap: Chapter = {
                 'Yo mando un correo electrónico',
                 'Yo mando un correo',
                 'Yo mando un email',
+                'Envío un correo electrónico',
+                'Envío un correo',
+                'Envío un email',
               ],
             },
             {
@@ -2106,14 +2127,21 @@ const kap: Chapter = {
               id: 't9',
               type: 'translate',
               prompt: 'Ich notiere die Telefonnummer.',
-              answers: ['Apunto el número de teléfono', 'Yo apunto el número de teléfono', 'Apunto el número', 'Apunto el teléfono'],
+              answers: [
+                'Apunto el número de teléfono',
+                'Yo apunto el número de teléfono',
+                'Apunto el número',
+                'Yo apunto el número',
+                'Apunto el teléfono',
+                'Yo apunto el teléfono',
+              ],
             },
             {
               id: 't10',
               type: 'order',
-              es: 'Mando un correo electrónico a Lucía.',
-              de: 'Ich schicke Lucía eine E-Mail.',
-              extra: ['mandas'],
+              es: 'Lucía manda un correo electrónico.',
+              de: 'Lucía schickt eine E-Mail.',
+              extra: ['mando'],
             },
             {
               id: 't11',
@@ -2239,8 +2267,8 @@ const kap: Chapter = {
             {
               id: 't16',
               type: 'order',
-              es: 'Hablo inglés bastante bien.',
-              de: 'Ich spreche ziemlich gut Englisch.',
+              es: 'Tobias habla bastante bien.',
+              de: 'Tobias spricht ziemlich gut.',
               extra: ['hablas'],
             },
             {

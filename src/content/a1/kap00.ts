@@ -413,7 +413,7 @@ const kap: Chapter = {
               answers: ['buenas tardes', 'hola, buenas tardes'],
               explain: 'Nach dem Mittagessen sagt man buenas tardes.',
             },
-            { id: 't3', type: 'translate', prompt: 'Tschüss! / Auf Wiedersehen!', answers: ['adiós'] },
+            { id: 't3', type: 'translate', prompt: 'Tschüss! / Auf Wiedersehen!', answers: ['adiós', 'hasta luego'] },
             { id: 't4', type: 'translate', prompt: 'Bis morgen!', answers: ['hasta mañana'] },
             {
               id: 't5',
@@ -562,12 +562,12 @@ const kap: Chapter = {
               kind: 'sounds',
               items: [
                 { es: 'jamón', hint: 'ch wie in „Bach“: cha-MON' },
-                { es: 'Juan', hint: 'chu-AN, kein deutsches „j“' },
+                { es: 'Juan', hint: '„chuan“, eine Silbe, kein deutsches „j“' },
                 { es: 'gente', hint: 'g vor e = „ch“: CHEN-te' },
                 { es: 'gimnasio', hint: 'g vor i = „ch“' },
                 { es: 'gracias', hint: 'g vor r = normales g' },
                 { es: 'guitarra', hint: 'gu vor i: u stumm, „gi-TA-rra“' },
-                { es: 'pingüino', hint: 'ü wird gesprochen: „pin-GU-i-no“' },
+                { es: 'pingüino', hint: 'ü wird gesprochen: „pin-GWI-no“' },
               ],
             },
             {
@@ -879,7 +879,7 @@ const kap: Chapter = {
               id: 'p24',
               type: 'translate',
               prompt: 'Noch einmal, bitte.',
-              answers: ['otra vez, por favor'],
+              answers: ['otra vez, por favor', 'por favor, otra vez'],
             },
             {
               id: 'p25',
@@ -897,7 +897,7 @@ const kap: Chapter = {
             { id: 't1', type: 'translate', prompt: 'Danke!', answers: ['gracias'] },
             { id: 't2', type: 'translate', prompt: 'Gern geschehen.', answers: ['de nada'] },
             { id: 't3', type: 'translate', prompt: 'Ich verstehe nicht.', answers: ['no entiendo'] },
-            { id: 't4', type: 'translate', prompt: 'Langsamer, bitte.', answers: ['más despacio, por favor'] },
+            { id: 't4', type: 'translate', prompt: 'Langsamer, bitte.', answers: ['más despacio, por favor', 'por favor, más despacio'] },
             {
               id: 't5',
               type: 'translate',
@@ -986,7 +986,7 @@ const kap: Chapter = {
             { id: 'a1k00-dieciocho', es: 'dieciocho', de: 'achtzehn', note: 'Ein Wort: dieci + ocho.', example: { es: 'Dieciocho y dos son veinte.', de: 'Achtzehn und zwei sind zwanzig.' } },
             { id: 'a1k00-diecinueve', es: 'diecinueve', de: 'neunzehn', note: 'Ein Wort: dieci + nueve.', example: { es: 'Diecinueve y uno son veinte.', de: 'Neunzehn und eins sind zwanzig.' } },
             { id: 'a1k00-veinte', es: 'veinte', de: 'zwanzig', note: 'Aussprache: „BEIN-te“, ei wie e + i.', example: { es: 'Veinte menos diez son diez.', de: 'Zwanzig minus zehn sind zehn.' } },
-            { id: 'a1k00-mas', es: 'más', de: 'plus / mehr', note: 'Beim Rechnen: plus (statt y). Sonst: mehr, wie in más despacio.', example: { es: 'Dos más dos son cuatro.', de: 'Zwei plus zwei sind vier.' } },
+            { id: 'a1k00-mas', es: 'más', de: 'plus / mehr', note: 'Beim Rechnen: plus (gleichbedeutend mit y). Sonst: mehr, wie in más despacio.', example: { es: 'Dos más dos son cuatro.', de: 'Zwei plus zwei sind vier.' } },
             { id: 'a1k00-menos', es: 'menos', de: 'minus / weniger', example: { es: 'Siete menos dos son cinco.', de: 'Sieben minus zwei sind fünf.' } },
             { id: 'a1k00-son', es: 'son', de: 'sind / ergibt (beim Rechnen)', note: 'Eine Form von ser (sein); das Verb lernst du in Kapitel 1.', example: { es: 'Dos y tres son cinco.', de: 'Zwei und drei sind fünf.' } },
             {
@@ -1016,7 +1016,7 @@ const kap: Chapter = {
                 { es: 'diez', hint: 'djeth: z am Ende = „th“' },
                 { es: 'doce', hint: 'DO-the' },
                 { es: 'quince', hint: 'KIN-the: u stumm' },
-                { es: 'dieciséis', hint: 'die-thi-SE-is: Akzent auf dem é' },
+                { es: 'dieciséis', hint: 'dje-thi-SE-is: Akzent auf dem é' },
                 { es: 'veinte', hint: 'BEIN-te: v wie b, ei = e + i' },
               ],
             },
@@ -1275,6 +1275,7 @@ const kap: Chapter = {
               id: 'p19',
               type: 'order',
               es: 'Once y nueve son veinte.',
+              alt: ['Nueve y once son veinte.'],
               de: 'Elf und neun sind zwanzig.',
               extra: ['menos'],
             },
@@ -1462,7 +1463,7 @@ const kap: Chapter = {
               prompt: 'Entschuldigung, ich verstehe nicht.',
               answers: ['perdón, no entiendo', 'disculpe, no entiendo', 'lo siento, no entiendo'],
             },
-            { id: 't11', type: 'translate', prompt: 'Langsamer, bitte.', answers: ['más despacio, por favor'] },
+            { id: 't11', type: 'translate', prompt: 'Langsamer, bitte.', answers: ['más despacio, por favor', 'por favor, más despacio'] },
             {
               id: 't12',
               type: 'translate',

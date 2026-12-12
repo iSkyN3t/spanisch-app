@@ -28,7 +28,7 @@ const kap: Chapter = {
             },
             {
               kind: 'p',
-              text: '**tú oder usted?** In Spanien duzt man sehr schnell: Nachbarn, Kollegen, Bekannte, oft auch Verkäufer und Kellner. **usted** (Sie) verwendet man vor allem gegenüber älteren Menschen, auf Behörden, beim Arzt und in sehr förmlichen Situationen. Bist du unsicher, beginnst du mit usted. Meist bietet dir das Gegenüber dann schnell das Du an.',
+              text: '**tú oder usted?** In Spanien duzt man sehr schnell: Nachbarn, Kollegen, Bekannte, oft auch Verkäufer und Kellner. **usted** (Sie) verwendet man vor allem gegenüber älteren Menschen, bei Behörden, beim Arzt und in sehr förmlichen Situationen. Bist du unsicher, beginnst du mit usted. Meist bietet dir das Gegenüber dann schnell das Du an.',
             },
             {
               kind: 'p',
@@ -154,7 +154,7 @@ const kap: Chapter = {
               es: 'el apellido',
               de: 'der Nachname',
               note: 'In Spanien hat man zwei Nachnamen.',
-              example: { es: 'Nombre y apellido, por favor.', de: 'Vor- und Nachname, bitte.' },
+              example: { es: 'Nombre y apellidos, por favor.', de: 'Vor- und Nachnamen, bitte. (Formular-Formel: Plural, weil man in Spanien zwei Nachnamen hat)' },
             },
             {
               id: 'a1k01-senor',
@@ -507,7 +507,7 @@ const kap: Chapter = {
               id: 't10',
               type: 'translate',
               prompt: 'Der Nachname, bitte.',
-              answers: ['El apellido, por favor'],
+              answers: ['El apellido, por favor', 'Por favor, el apellido'],
             },
             {
               id: 't11',
@@ -1948,7 +1948,7 @@ const kap: Chapter = {
               id: 'p22',
               type: 'translate',
               prompt: 'Woher kommt ihr?',
-              answers: ['¿De dónde sois?', '¿De dónde sois vosotros?', '¿De dónde sois vosotras?', '¿Vosotros de dónde sois?'],
+              answers: ['¿De dónde sois?', '¿De dónde sois vosotros?', '¿De dónde sois vosotras?', '¿Vosotros de dónde sois?', '¿Vosotras de dónde sois?'],
             },
             {
               id: 'p23',
@@ -2032,7 +2032,7 @@ const kap: Chapter = {
               id: 't7',
               type: 'translate',
               prompt: 'Woher kommt ihr?',
-              answers: ['¿De dónde sois?', '¿De dónde sois vosotros?', '¿De dónde sois vosotras?', '¿Vosotros de dónde sois?'],
+              answers: ['¿De dónde sois?', '¿De dónde sois vosotros?', '¿De dónde sois vosotras?', '¿Vosotros de dónde sois?', '¿Vosotras de dónde sois?'],
             },
             {
               id: 't8',

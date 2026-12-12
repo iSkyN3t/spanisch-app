@@ -79,6 +79,8 @@ export type Exercise = ExBase &
         de: string
         /** Ablenkwörter, die nicht in den Satz gehören (optional, max. 2) */
         extra?: string[]
+        /** Weitere korrekte Wortfolgen aus denselben Wörtern */
+        alt?: string[]
       }
     | {
         /** Diktat: Satz wird vorgelesen und muss eingetippt werden. */

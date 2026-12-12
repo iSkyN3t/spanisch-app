@@ -33,7 +33,7 @@ Schritte: `intro` (was geprüft wird) + `test` mit 20–25 Übungen über alle L
 - **translate:** Der deutsche Prompt gibt die Anredeform an, wenn sie mehrdeutig ist: „(du)“, „(Sie)“, „(ihr)“. `answers` enthält **alle** vernünftigen Varianten, z. B. mit und ohne Subjektpronomen. Satzzeichen und Groß-/Kleinschreibung sind egal, Akzente zählen (fehlende Akzente gelten als „fast richtig“). Antworten ohne Schlusspunkt schreiben.
 - **cloze:** Genau eine Lücke `___`, eindeutig lösbar. Bei Verben den Infinitiv als `hint`, z. B. „(ser)“.
 - **choice:** 3–4 Optionen, Ablenker zielen auf typische Fehler. Spanischer Prompt → `audio` setzen.
-- **order:** 3–8 Wörter. Satzzeichen hängen am Wort (`¿Cómo`, `llamas?`). Höchstens 2 Ablenkwörter.
+- **order:** 3–8 Wörter. Satzzeichen hängen am Wort (`¿Cómo`, `llamas?`). Höchstens 2 Ablenkwörter. Sind andere Wortfolgen ebenfalls korrekt, gehören sie in `alt`.
 - **match:** 4–6 Paare, keine doppelten Einträge.
 - **listen / speak:** Kurze, gut verständliche Sätze (3–8 Wörter). Bei `speak` keine Ziffern, Zahlen immer als Wort ausschreiben.
 - `explain` bei allen Übungen, bei denen eine Regel dahintersteckt. Ein Satz, der die Regel nennt.

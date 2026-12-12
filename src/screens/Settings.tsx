@@ -1,10 +1,20 @@
 import { useState } from 'react'
 import { flushQueue, queueLength, REPO } from '../feedback'
 import { useStored } from '../store'
+import { DEFAULT_SPEED, speak, stopSpeaking, useSpeed, useVoices } from '../tts'
+
+const SPEED_PRESETS = [
+  { v: 0.6, label: 'Sehr langsam' },
+  { v: 0.75, label: 'Langsam' },
+  { v: 0.9, label: 'Etwas langsamer' },
+  { v: 1, label: 'Normal' },
+]
 
 export default function Settings() {
   const [name, setName] = useStored('feedback.name', '')
   const [token, setToken] = useStored('feedback.token', '')
+  const [speed, setSpeed] = useSpeed()
+  const { voices, voiceA, voiceB, setUriA, setUriB } = useVoices()
   const [msg, setMsg] = useState('')
   const [pending, setPending] = useState(queueLength())
 
@@ -24,9 +34,47 @@ export default function Settings() {
     setMsg(`${n} Feedback(s) gesendet.`)
   }
 
+  const listed = voices.filter((v) => v.quality !== 'Spaßstimme')
+  const select = (value: string, onChange: (u: string) => void) => (
+    <select value={value} onChange={(e) => onChange(e.target.value)}>
+      {listed.map((v) => (
+        <option key={v.voice.voiceURI} value={v.voice.voiceURI}>
+          {v.voice.name} – {v.voice.lang} – {v.quality}
+        </option>
+      ))}
+    </select>
+  )
+  const probe = (v?: SpeechSynthesisVoice) => {
+    stopSpeaking()
+    speak('Buenos días. Hoy aprendemos español paso a paso.', v)
+  }
+
   return (
     <div className="screen">
       <h1>Einstellungen</h1>
+
+      <section className="card" data-fb="einstellungen.sprachausgabe">
+        <h2>Sprachausgabe</h2>
+        <label>
+          Sprechtempo: <b>{Math.round(speed * 100)} %</b>
+          <input type="range" min={0.5} max={1.2} step={0.05} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} />
+        </label>
+        <div className="chips">
+          {SPEED_PRESETS.map((p) => (
+            <button key={p.v} className={Math.abs(p.v - speed) < 0.01 ? 'chip active' : 'chip'} onClick={() => setSpeed(p.v)}>
+              {p.label}
+            </button>
+          ))}
+        </div>
+        <label>Stimme 1 (Erzähler, Person A){select(voiceA?.voiceURI ?? '', setUriA)}</label>
+        <label>Stimme 2 (Person B im Dialog){select(voiceB?.voiceURI ?? '', setUriB)}</label>
+        <p className="note">Wenn beide Stimmen gleich sind, spricht Person B automatisch tiefer. Standard-Tempo: {Math.round(DEFAULT_SPEED * 100)} %.</p>
+        <div className="row wrap">
+          <button className="secondary" onClick={() => probe(voiceA)}>▶︎ Stimme 1</button>
+          <button className="secondary" onClick={() => probe(voiceB)}>▶︎ Stimme 2</button>
+        </div>
+      </section>
+
       <section className="card">
         <h2>Feedback</h2>
         <label>
@@ -37,13 +85,14 @@ export default function Settings() {
           GitHub-Zugangsschlüssel
           <input type="password" value={token} onChange={(e) => setToken(e.target.value.trim())} placeholder="github_pat_…" autoComplete="off" />
         </label>
-        <p className="note">Der Schlüssel bleibt nur auf diesem Gerät gespeichert.</p>
+        <p className="note">Der Schlüssel bleibt nur auf diesem Gerät gespeichert. An jedes Feedback wird automatisch ein kurzes Diagnose-Protokoll angehängt.</p>
         <div className="row wrap">
           <button className="secondary" disabled={!token} onClick={check}>Schlüssel testen</button>
           <button className="secondary" disabled={!pending} onClick={flush}>Warteschlange senden ({pending})</button>
         </div>
         {msg && <p className="result">{msg}</p>}
       </section>
+
       <section className="card">
         <h2>So gibst du Feedback</h2>
         <p>

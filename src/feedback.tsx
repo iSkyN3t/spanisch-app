@@ -1,6 +1,7 @@
 // Feedback per langem Drücken (oder Button) → GitHub-Issue. Ohne Netz in Warteschlange.
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { readStored } from './store'
+import { log, recentLog } from './log'
 
 export const REPO = 'iSkyN3t/spanisch-app'
 const QUEUE_KEY = 'feedback.queue'
@@ -9,7 +10,7 @@ const LONG_PRESS_MS = 600
 export const CATEGORIES = ['Fehler im Inhalt', 'Zu schwer / zu leicht', 'Bug', 'Idee', 'Sonstiges'] as const
 
 export type FeedbackContext = { screen: string; elementId?: string; elementText?: string }
-type Draft = { category: string; text: string; ctx: FeedbackContext; sender: string; createdAt: string; build: string }
+type Draft = { category: string; text: string; ctx: FeedbackContext; sender: string; createdAt: string; build: string; log?: string }
 
 function issueFrom(d: Draft) {
   const title = `[${d.category}] ${d.text.replace(/\s+/g, ' ').slice(0, 70) || '(ohne Text)'}`
@@ -26,6 +27,7 @@ function issueFrom(d: Draft) {
     `**App-Version:** ${d.build}`,
     `**Zeitpunkt:** ${d.createdAt}`,
     `**Gerät:** ${navigator.userAgent}`,
+    d.log ? `\n<details><summary>Diagnose-Protokoll</summary>\n\n\`\`\`\n${d.log}\n\`\`\`\n</details>` : '',
   ]
     .filter((l) => l !== '')
     .join('\n')
@@ -71,7 +73,7 @@ async function submit(d: Draft): Promise<'gesendet' | 'gespeichert'> {
       await postIssue(d, token)
       return 'gesendet'
     } catch (e) {
-      console.warn(e)
+      log('feedback-sendefehler', String(e))
     }
   }
   const queue = readStored<Draft[]>(QUEUE_KEY, [])
@@ -160,6 +162,7 @@ function FeedbackSheet({ ctx, onClose }: { ctx: FeedbackContext; onClose: () => 
       sender: readStored('feedback.name', ''),
       createdAt: new Date().toLocaleString('de-DE'),
       build: __BUILD__,
+      log: recentLog(),
     })
     setState(result === 'gesendet' ? 'Danke! Feedback wurde gesendet.' : 'Gespeichert. Wird gesendet, sobald Internet und Zugangsschlüssel vorhanden sind.')
     setTimeout(onClose, 1500)

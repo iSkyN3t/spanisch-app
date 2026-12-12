@@ -1,4 +1,7 @@
 // Sprachausgabe über die eingebauten Stimmen des Geräts (Web Speech API).
+import { useEffect, useState } from 'react'
+import { log } from './log'
+import { readStored, useStored } from './store'
 
 const NOVELTY = ['eddy', 'flo', 'grandma', 'grandpa', 'reed', 'rocko', 'sandy', 'shelley', 'abuel', 'albert', 'bad news', 'bahh', 'bells', 'boing', 'bubbles', 'cellos', 'good news', 'jester', 'organ', 'superstar', 'trinoids', 'whisper', 'wobble', 'zarvox', 'fred', 'junior', 'kathy', 'ralph']
 
@@ -15,6 +18,8 @@ export function classify(v: SpeechSynthesisVoice): VoiceInfo {
 
 const RANK = { Premium: 0, Erweitert: 1, Standard: 2, 'Spaßstimme': 3 }
 
+let logged = false
+
 export function loadSpanishVoices(): Promise<VoiceInfo[]> {
   const pick = () =>
     speechSynthesis
@@ -23,26 +28,58 @@ export function loadSpanishVoices(): Promise<VoiceInfo[]> {
       .map(classify)
       .sort((a, b) => Number(b.spain) - Number(a.spain) || RANK[a.quality] - RANK[b.quality] || a.voice.name.localeCompare(b.voice.name))
   return new Promise((resolve) => {
-    const now = pick()
-    if (now.length) return resolve(now)
-    const done = () => resolve(pick())
-    speechSynthesis.addEventListener('voiceschanged', done, { once: true })
-    setTimeout(done, 2000)
+    const finish = () => {
+      const list = pick()
+      if (!logged) {
+        logged = true
+        log('stimmen', list.filter((v) => v.quality !== 'Spaßstimme').map((v) => `${v.voice.name}|${v.voice.lang}|${v.voice.voiceURI}`))
+      }
+      resolve(list)
+    }
+    if (pick().length) return finish()
+    speechSynthesis.addEventListener('voiceschanged', finish, { once: true })
+    setTimeout(finish, 2000)
   })
 }
 
-export function speak(text: string, voice: SpeechSynthesisVoice | undefined, rate = 1): Promise<void> {
+/** Zentral eingestelltes Sprechtempo (1 = normal). */
+export const SPEED_KEY = 'tts.speed'
+export const DEFAULT_SPEED = 0.9
+export const getSpeed = () => readStored<number>(SPEED_KEY, DEFAULT_SPEED)
+export const useSpeed = () => useStored<number>(SPEED_KEY, DEFAULT_SPEED)
+
+export function speak(text: string, voice: SpeechSynthesisVoice | undefined, opts: { rate?: number; pitch?: number } = {}): Promise<void> {
   return new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(text)
     if (voice) u.voice = voice
     u.lang = voice?.lang ?? 'es-ES'
-    u.rate = rate
+    u.rate = opts.rate ?? getSpeed()
+    u.pitch = opts.pitch ?? 1
     u.onend = () => resolve()
-    u.onerror = () => resolve()
+    u.onerror = (e) => {
+      if (e.error !== 'interrupted' && e.error !== 'canceled') log('tts-fehler', e.error)
+      resolve()
+    }
     speechSynthesis.speak(u)
   })
 }
 
 export function stopSpeaking() {
   speechSynthesis.cancel()
+}
+
+/** Gewählte Stimmen. Ist nur eine gute Stimme vorhanden, spricht Person B mit tieferer Tonlage. */
+export function useVoices() {
+  const [voices, setVoices] = useState<VoiceInfo[]>([])
+  const [uriA, setUriA] = useStored('tts.voiceA', '')
+  const [uriB, setUriB] = useStored('tts.voiceB', '')
+  useEffect(() => {
+    loadSpanishVoices().then(setVoices)
+  }, [])
+  const byUri = (u: string) => voices.find((v) => v.voice.voiceURI === u)?.voice
+  const good = voices.filter((v) => v.quality !== 'Spaßstimme')
+  const voiceA = byUri(uriA) ?? good[0]?.voice
+  const voiceB = byUri(uriB) ?? good.find((v) => v.voice !== voiceA && v.spain)?.voice ?? voiceA
+  const pitchB = voiceB === voiceA ? 0.75 : 1
+  return { voices, voiceA, voiceB, pitchB, setUriA, setUriB }
 }

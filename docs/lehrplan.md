@@ -40,13 +40,13 @@ Wohnung suchen & mieten · Bank & Konto · NIE, empadronamiento, Seguridad Socia
 ### Kapitel 1 – ¡Hola! ¿Quién eres?
 - **Ziel:** Sich vorstellen, nach Name/Herkunft/Sprachen fragen
 - **Grammatik:** Subjektpronomen inkl. vosotros und usted; *ser* (Präsens); *llamarse*; Fragewörter (cómo, de dónde, qué); Nationalitätsadjektive (alemán/alemana)
-- **Wortschatz:** Länder, Nationalitäten, Sprachen
+- **Wortschatz:** Länder, Nationalitäten (Sprachen folgen in Kapitel 2 mit *hablar*)
 - **Kultur:** tú vs. usted in Spanien, dos besos
 
 ### Kapitel 2 – Personas y profesiones
 - **Ziel:** Über Beruf, Arbeit und Studium sprechen
 - **Grammatik:** Genus und Plural der Nomen; bestimmter/unbestimmter Artikel; regelmäßige Verben auf **-ar** (Präsens); Verneinung *no*
-- **Wortschatz:** Berufe, Arbeitsorte, Zahlen 21–100, Telefonnummer, E-Mail
+- **Wortschatz:** Berufe, Arbeitsorte, Sprachen, Zahlen 21–100, Telefonnummer, E-Mail
 
 ### Kapitel 3 – La familia
 - **Ziel:** Familie vorstellen, Personen beschreiben, Alter angeben

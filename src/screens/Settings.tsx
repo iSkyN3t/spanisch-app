@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { saveExport, importData } from '../backup'
+import { navigate } from '../router'
 import { flushQueue, queueLength, REPO } from '../feedback'
 import { useStored } from '../store'
 import { DEFAULT_SPEED, speak, stopSpeaking, useSpeed, useVoices } from '../tts'
@@ -16,6 +18,29 @@ export default function Settings() {
   const [speed, setSpeed] = useSpeed()
   const { voices, voiceA, voiceB, setUriA, setUriB } = useVoices()
   const [msg, setMsg] = useState('')
+  const [goal, setGoal] = useStored('goal.minutes', 90)
+  const [unlockAll, setUnlockAll] = useStored('course.unlockAll', false)
+  const [backupMsg, setBackupMsg] = useState('')
+  const fileRef = useRef<HTMLInputElement>(null)
+
+  const doExport = async () => {
+    try {
+      await saveExport()
+      setBackupMsg('Sicherung erstellt.')
+    } catch (e) {
+      if ((e as Error).name !== 'AbortError') setBackupMsg(`Fehler: ${(e as Error).message}`)
+    }
+  }
+  const doImport = async (f: File | undefined) => {
+    if (!f) return
+    if (!confirm('Der aktuelle Lernstand auf diesem Gerät wird durch die Sicherung ersetzt. Fortfahren?')) return
+    try {
+      const r = await importData(await f.text())
+      setBackupMsg(`Wiederhergestellt: ${r.lessons} Lektionen, ${r.cards} Karten.`)
+    } catch (e) {
+      setBackupMsg(`Fehler: ${(e as Error).message}`)
+    }
+  }
   const [pending, setPending] = useState(queueLength())
 
   const check = async () => {
@@ -76,6 +101,29 @@ export default function Settings() {
       </section>
 
       <section className="card">
+        <h2>Lernen</h2>
+        <label>
+          Tagesziel: <b>{goal} min</b>
+          <input type="range" min={15} max={180} step={15} value={goal} onChange={(e) => setGoal(Number(e.target.value))} />
+        </label>
+        <label className="check">
+          <input type="checkbox" checked={unlockAll} onChange={(e) => setUnlockAll(e.target.checked)} /> Alle Lektionen freischalten (bei Vorkenntnissen)
+        </label>
+        <p className="note">Normalerweise wird jede Lektion erst nach dem bestandenen Test der vorherigen freigeschaltet. Ein Einstufungstest folgt.</p>
+      </section>
+
+      <section className="card">
+        <h2>Datensicherung</h2>
+        <p className="note">Der Lernstand liegt nur auf diesem iPhone. Sichere ihn regelmäßig, z. B. in iCloud Drive („In Dateien sichern“).</p>
+        <div className="row wrap">
+          <button className="secondary" onClick={doExport}>Lernstand exportieren</button>
+          <button className="secondary" onClick={() => fileRef.current?.click()}>Sicherung importieren</button>
+          <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => doImport(e.target.files?.[0])} />
+        </div>
+        {backupMsg && <p className="result">{backupMsg}</p>}
+      </section>
+
+      <section className="card">
         <h2>Feedback</h2>
         <label>
           Dein Name (steht bei jedem Feedback)
@@ -91,6 +139,15 @@ export default function Settings() {
           <button className="secondary" disabled={!pending} onClick={flush}>Warteschlange senden ({pending})</button>
         </div>
         {msg && <p className="result">{msg}</p>}
+      </section>
+
+      <section className="card">
+        <h2>Technik</h2>
+        <div className="stack">
+          <button className="secondary wide" onClick={() => navigate('/test/stimmen')}>Stimmen-Test</button>
+          <button className="secondary wide" onClick={() => navigate('/test/aussprache')}>Aussprache-Training (freie Sätze)</button>
+          <button className="secondary wide" onClick={() => navigate('/test/technik')}>Technik-Test & Gerätedaten</button>
+        </div>
       </section>
 
       <section className="card">

@@ -83,3 +83,26 @@ export function useVoices() {
   const pitchB = voiceB === voiceA ? 0.75 : 1
   return { voices, voiceA, voiceB, pitchB, setUriA, setUriB }
 }
+
+// ---- Einfache Sprachausgabe ohne Hook (für Lektionen/Übungen) ----
+let cache: VoiceInfo[] = []
+export function warmVoices() {
+  loadSpanishVoices().then((v) => (cache = v))
+}
+
+function resolveVoices() {
+  const uriA = readStored('tts.voiceA', '')
+  const uriB = readStored('tts.voiceB', '')
+  const byUri = (u: string) => cache.find((v) => v.voice.voiceURI === u)?.voice
+  const good = cache.filter((v) => v.quality !== 'Spaßstimme')
+  const a = byUri(uriA) ?? good[0]?.voice
+  const b = byUri(uriB) ?? good.find((v) => v.voice !== a && v.spain)?.voice ?? a
+  return { a, b, pitchB: a === b ? 0.75 : 1 }
+}
+
+/** Spanisch vorlesen mit Stimme 1 oder 2 (aus den Einstellungen). */
+export function sayEs(text: string, who: 1 | 2 = 1, opts: { rate?: number; interrupt?: boolean } = {}) {
+  if (opts.interrupt !== false) stopSpeaking()
+  const { a, b, pitchB } = resolveVoices()
+  return speak(text, who === 1 ? a : b, { rate: opts.rate, pitch: who === 1 ? 1 : pitchB })
+}

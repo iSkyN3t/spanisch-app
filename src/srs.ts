@@ -24,6 +24,25 @@ export async function addLessonCards(lessonId: string, vocabIds: string[]) {
   return rows.length
 }
 
+/** Einstufungstest: Karten übersprungener Lektionen, Fälligkeit über 1–14 Tage verteilt (kein Berg am ersten Tag). */
+export async function addPlacementCards(lessonId: string, vocabIds: string[]) {
+  const rows: CardRow[] = []
+  for (const vocabId of vocabIds) {
+    for (const dir of ['es-de', 'de-es'] as Dir[]) {
+      const key = `${vocabId}|${dir}`
+      if (await db.cards.get(key)) continue
+      // zufällig über 14 Tage verteilt; die Richtung DE→ES drei Tage nach ES→DE
+      const day = 1 + Math.floor(Math.random() * 14) + (dir === 'de-es' ? 3 : 0)
+      const due = startOfDay(new Date(Date.now() + day * 24 * 3600 * 1000))
+      due.setHours(4)
+      const card = createEmptyCard(due)
+      rows.push({ key, vocabId, dir, lessonId, due: card.due.getTime(), card, createdAt: Date.now() })
+    }
+  }
+  await db.cards.bulkAdd(rows)
+  return rows.length
+}
+
 export async function dueCards(limit = 300) {
   return db.cards.where('due').belowOrEqual(Date.now()).limit(limit).sortBy('due')
 }

@@ -8,10 +8,12 @@ import { navigate } from '../router'
 import { ProgressBar } from '../ui'
 import { useStored } from '../store'
 import { nextLesson } from './Course'
+import { PLACEMENT_DONE_KEY } from './Placement'
 
 export default function Today() {
   const [goal] = useStored('goal.minutes', 90)
   const [due, setDue] = useState<number | null>(null)
+  const [placementDone, setPlacementDone] = useState(() => !!localStorage.getItem(PLACEMENT_DONE_KEY))
   const lessons = useLiveQuery(() => db.lessons.toArray(), [])
   const activity = useLiveQuery(() => db.activity.toArray(), [])
   const cardCount = useLiveQuery(() => db.cards.count(), [])
@@ -41,6 +43,17 @@ export default function Today() {
         <ProgressBar value={minutesToday / goal} />
         <p className="small muted">Letzte 7 Tage: {Math.floor(minutesWeek / 60)} Std. {minutesWeek % 60} min</p>
       </section>
+
+      {lessons && doneIds.size === 0 && !placementDone && (
+        <section className="card" data-fb="heute.einstufung">
+          <h2>Schon Vorkenntnisse?</h2>
+          <p>Der Einstufungstest prüft Kapitel für Kapitel, was du schon kannst. Was sitzt, kannst du überspringen.</p>
+          <div className="row">
+            <button className="secondary" onClick={() => { localStorage.setItem(PLACEMENT_DONE_KEY, 'dismissed'); setPlacementDone(true) }}>Ohne Vorkenntnisse</button>
+            <button className="primary" onClick={() => navigate('/einstufung')}>Test machen</button>
+          </div>
+        </section>
+      )}
 
       <section className="card">
         <h2>1. Wiederholen</h2>

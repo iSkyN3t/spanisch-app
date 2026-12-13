@@ -34,5 +34,10 @@ Die Nutzer schicken Feedback per langem Drücken in der App. Es landet als GitHu
 
 ## Stand (2026-12-13)
 - Phase 1 (Technik-Test) ist abgeschlossen.
-- Phase 2 ist live: Kurs, Lektionen, Übungen, FSRS-Wiederholung, Export und A1-Kapitel 0–2.
-- Als Nächstes: Kapitel 3–5, Einstufungstest (adaptiv, Auswertung pro Kapitel), danach A1 komplett.
+- Phase 2 ist live: Kurs, Lektionen, Übungen, FSRS-Wiederholung, Export.
+- A1-Kapitel 0–5 live (29 Lektionen, 480 Vokabeln), alle lektoriert.
+- Einstufungstest (`src/views/Placement.tsx`, Route `#/einstufung`): 6 Aufgaben pro Kapitel aus dem Kapiteltest, Abbruch unter 50 %, Vorauswahl ab 80 %; übersprungene Lektionen gelten als erledigt, ihre Wörter kommen über 14 Tage verteilt in die Wiederholung. Neue Kapitel werden automatisch einbezogen.
+- Als Nächstes: A1-Kapitel 6–12.
+
+## Vokabel-Zuständigkeiten (Dubletten vermeiden)
+Bereits angelegt, in späteren Kapiteln nur verwenden: azul, verde, marrón, llevar, el perro, el gato (Kap. 3); vivir, con, sin, ¿dónde?, en casa, por aquí, Ordinalzahlen (Kap. 4); la comida/el desayuno/la cena/la merienda als Mahlzeiten, primero (Adverb), ¿adónde? (Kap. 5).

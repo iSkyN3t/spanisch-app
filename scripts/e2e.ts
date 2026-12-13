@@ -107,6 +107,38 @@ async function currentExerciseId() {
   return fb?.split('.').pop()
 }
 
+// Einstufungstest: zwei Kapitel richtig lösen, dann beenden und übernehmen
+if (!filter || filter === 'einstufung') {
+  const testEx = new Map<string, Exercise>()
+  for (const l of lessons.filter((l) => l.kind === 'chapter-test'))
+    for (const st of l.steps) if (st.type === 'test') for (const e of st.exercises) testEx.set(`${l.id.split('-')[0]}.${e.id}`, e)
+  await page.goto(BASE + '#/heute')
+  await page.waitForSelector('text=Schon Vorkenntnisse?').catch(() => failures.push('Einstufung: Hinweis auf der Startseite fehlt'))
+  await page.click('button:has-text("Test machen")')
+  await page.click('button:has-text("Test starten")')
+  const seen = new Set<string>()
+  for (let n = 0; n < 40; n++) {
+    const fb = (await page.locator('.exercise').getAttribute('data-fb')) ?? ''
+    const key = fb.replace(/^einstufung\./, '')
+    const chapterId = key.split('.')[0]
+    seen.add(chapterId)
+    if (seen.size > 2) break
+    const ex = testEx.get(key)
+    if (!ex) { failures.push(`Einstufung: unbekannte Aufgabe ${fb}`); break }
+    await solve(ex, `einstufung ${key}`)
+  }
+  await shot('einstufung-aufgabe')
+  page.once('dialog', (d) => d.accept())
+  await page.click('.lesson-head button:has-text("Ende")')
+  await page.waitForSelector('h1:has-text("Ergebnis")')
+  await shot('einstufung-ergebnis')
+  const checked = await page.locator('.placement-row input:checked').count()
+  if (checked !== 2) failures.push(`Einstufung: ${checked} statt 2 Kapitel vorausgewählt`)
+  await page.click('button:has-text("überspringen")')
+  await page.waitForSelector('h1:has-text("Übernommen")')
+  console.log('✓ Einstufung: ' + (await page.locator('.screen p').first().innerText()))
+}
+
 for (const lesson of lessons.filter((l) => l.id.startsWith(filter))) {
   await page.goto(BASE + `#/lektion/${lesson.id}`)
   await page.evaluate(() => localStorage.clear())

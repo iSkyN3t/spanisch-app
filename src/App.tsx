@@ -9,6 +9,7 @@ import Today from './views/Today'
 import Course from './views/Course'
 import Review from './views/Review'
 import LessonView from './views/Lesson'
+import Placement from './views/Placement'
 
 const TABS = [
   { path: '/heute', label: 'Heute' },
@@ -30,9 +31,11 @@ function Header({ screen }: { screen: string }) {
 export default function App() {
   const path = useRoute()
   const lessonId = path.match(/^\/lektion\/(.+)$/)?.[1]
+  const fullscreen = !!lessonId || path === '/einstufung'
 
   let screen: ReactNode
   if (lessonId) screen = <LessonView id={lessonId} />
+  else if (path === '/einstufung') screen = <Placement />
   else if (path === '/kurs') screen = <Course />
   else if (path === '/wiederholen') screen = <Review />
   else if (path === '/einstellungen') screen = <Settings />
@@ -44,10 +47,10 @@ export default function App() {
   const tab = TABS.find((t) => path.startsWith(t.path)) ?? (path.startsWith('/test') ? TABS[3] : TABS[0])
 
   return (
-    <FeedbackProvider screen={lessonId ? `Lektion ${lessonId}` : path}>
-      {!lessonId && <Header screen={path} />}
-      <main className={lessonId ? 'full' : ''}>{screen}</main>
-      {!lessonId && (
+    <FeedbackProvider screen={lessonId ? `Lektion ${lessonId}` : path === '/einstufung' ? 'Einstufungstest' : path}>
+      {!fullscreen && <Header screen={path} />}
+      <main className={fullscreen ? 'full' : ''}>{screen}</main>
+      {!fullscreen && (
         <nav className="tabs">
           {TABS.map((t) => (
             <button key={t.path} className={t === tab ? 'active' : ''} onClick={() => navigate(t.path)}>

@@ -25,7 +25,7 @@ export default function Course() {
   return (
     <div className="screen">
       <h1>Kurs</h1>
-      <p className="note">Niveau A1 – Grundlagen. Kapitel 3–12 folgen schrittweise.</p>
+      <p className="note">Niveau A1 – Grundlagen. Kapitel 6–12 folgen schrittweise.</p>
       {CHAPTERS.map((ch) => {
         const done = ch.lessons.filter((l) => doneIds.has(l.id)).length
         return (

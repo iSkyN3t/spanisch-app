@@ -109,7 +109,8 @@ export default function Settings() {
         <label className="check">
           <input type="checkbox" checked={unlockAll} onChange={(e) => setUnlockAll(e.target.checked)} /> Alle Lektionen freischalten (bei Vorkenntnissen)
         </label>
-        <p className="note">Normalerweise wird jede Lektion erst nach dem bestandenen Test der vorherigen freigeschaltet. Ein Einstufungstest folgt.</p>
+        <p className="note">Normalerweise wird jede Lektion erst nach dem bestandenen Test der vorherigen freigeschaltet. Bei Vorkenntnissen ist der Einstufungstest der bessere Weg: Er markiert nur die Kapitel als erledigt, die wirklich sitzen.</p>
+        <button className="secondary wide" onClick={() => navigate('/einstufung')}>Einstufungstest</button>
       </section>
 
       <section className="card">

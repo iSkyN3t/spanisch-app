@@ -1024,8 +1024,8 @@ const kap: Chapter = {
               id: 'p20',
               type: 'translate',
               prompt: 'Wir essen um zwei Uhr zu Mittag.',
-              answers: ['Comemos a las dos', 'Nosotros comemos a las dos', 'Nosotras comemos a las dos'],
-              explain: 'comer heißt in Spanien oft „zu Mittag essen“.',
+              answers: ['Comemos a las dos', 'Nosotros comemos a las dos', 'Nosotras comemos a las dos', 'Comemos a las dos en punto', 'Almorzamos a las dos', 'Nosotros almorzamos a las dos'],
+              explain: 'In Spanien heißt **comer** allein schon „zu Mittag essen“ – ein eigenes Wort für „Mittag“ braucht der Satz nicht.',
             },
             {
               id: 'p21',
@@ -2362,7 +2362,8 @@ const kap: Chapter = {
               id: 't10',
               type: 'translate',
               prompt: 'Wir essen um halb drei zu Mittag.',
-              answers: ['Comemos a las dos y media', 'Nosotros comemos a las dos y media', 'Nosotras comemos a las dos y media'],
+              answers: ['Comemos a las dos y media', 'Nosotros comemos a las dos y media', 'Nosotras comemos a las dos y media', 'Comemos a las dos y treinta', 'Almorzamos a las dos y media', 'Nosotros almorzamos a las dos y media'],
+              explain: 'In Spanien heißt **comer** allein schon „zu Mittag essen“ – ein eigenes Wort für „Mittag“ braucht der Satz nicht. Halb drei = las dos y media.',
             },
             { id: 't11', type: 'translate', prompt: 'Ich schreibe eine Nachricht.', answers: ['Escribo un mensaje', 'Yo escribo un mensaje'] },
             {

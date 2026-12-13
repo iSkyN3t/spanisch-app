@@ -75,7 +75,7 @@ const kap: Chapter = {
               id: 'a1k03-hijos',
               es: 'los hijos',
               de: 'die Kinder (Söhne und Töchter)',
-              note: 'Kinder im Sinne von „Nachwuchs“; auch gemischt',
+              note: 'Kinder im Sinne von „Nachwuchs“, auch gemischt. los niños = Kinder allgemein (kleine Kinder); umgangssprachlich hört man auch: ¿Tenéis niños?',
               example: { es: '¿Tienes hijos? – Sí, tengo dos.', de: 'Hast du Kinder? – Ja, ich habe zwei.' },
             },
             {
@@ -454,8 +454,8 @@ const kap: Chapter = {
               id: 'p18',
               type: 'translate',
               prompt: 'Hast du Kinder? (du)',
-              answers: ['¿Tienes hijos?', '¿Tú tienes hijos?', '¿Tienes tú hijos?'],
-              explain: 'In Fragen nach tener steht im Plural kein Artikel.',
+              answers: ['¿Tienes hijos?', '¿Tú tienes hijos?', '¿Tienes tú hijos?', '¿Tienes niños?', '¿Tú tienes niños?', '¿Tienes tú niños?'],
+              explain: 'Die eigenen Kinder sind **los hijos** (Söhne und Töchter, auch gemischt). **los niños** sind Kinder allgemein; „¿Tenéis niños?“ hört man umgangssprachlich aber auch.',
             },
             {
               id: 'p19',
@@ -538,7 +538,7 @@ const kap: Chapter = {
               answer: 0,
               explain: 'Vor dem männlichen Nomen años wird veintiuno zu veintiún.',
             },
-            { id: 't7', type: 'translate', prompt: 'Habt ihr Kinder? (ihr)', answers: ['¿Tenéis hijos?', '¿Vosotros tenéis hijos?', '¿Vosotras tenéis hijos?', '¿Tenéis vosotros hijos?'] },
+            { id: 't7', type: 'translate', prompt: 'Habt ihr Kinder? (ihr)', answers: ['¿Tenéis hijos?', '¿Vosotros tenéis hijos?', '¿Vosotras tenéis hijos?', '¿Tenéis vosotros hijos?', '¿Tenéis niños?', '¿Vosotros tenéis niños?', '¿Vosotras tenéis niños?', '¿Tenéis vosotros niños?'], explain: 'Die eigenen Kinder sind **los hijos** (Söhne und Töchter, auch gemischt). **los niños** sind Kinder allgemein; „¿Tenéis niños?“ hört man umgangssprachlich aber auch.' },
             { id: 't8', type: 'translate', prompt: 'Ich habe eine ältere Schwester.', answers: ['Tengo una hermana mayor', 'Yo tengo una hermana mayor'] },
             {
               id: 't9',
@@ -554,7 +554,7 @@ const kap: Chapter = {
               prompt: 'Die Eltern von Ana sind aus Sóller.',
               answers: ['Los padres de Ana son de Sóller'],
             },
-            { id: 't12', type: 'translate', prompt: 'Wir haben keine Kinder.', answers: ['No tenemos hijos', 'Nosotros no tenemos hijos', 'Nosotras no tenemos hijos'] },
+            { id: 't12', type: 'translate', prompt: 'Wir haben keine Kinder.', answers: ['No tenemos hijos', 'Nosotros no tenemos hijos', 'Nosotras no tenemos hijos', 'No tenemos niños', 'Nosotros no tenemos niños', 'Nosotras no tenemos niños'], explain: 'Die eigenen Kinder sind **los hijos** (Söhne und Töchter, auch gemischt). **los niños** sind Kinder allgemein; „¿Tenéis niños?“ hört man umgangssprachlich aber auch.' },
           ],
         },
       ],
@@ -959,7 +959,8 @@ const kap: Chapter = {
               id: 'p17',
               type: 'translate',
               prompt: 'Meine Schwester hat zwei Kinder.',
-              answers: ['Mi hermana tiene dos hijos'],
+              answers: ['Mi hermana tiene dos hijos', 'Mi hermana tiene dos niños'],
+              explain: 'Die eigenen Kinder sind **los hijos** (Söhne und Töchter, auch gemischt). **los niños** sind Kinder allgemein; „¿Tenéis niños?“ hört man umgangssprachlich aber auch.',
             },
             {
               id: 'p18',
@@ -2202,7 +2203,7 @@ const kap: Chapter = {
               answer: 0,
               explain: 'Vor años wird uno zu un.',
             },
-            { id: 't7', type: 'translate', prompt: 'Wir haben keine Kinder.', answers: ['No tenemos hijos', 'Nosotros no tenemos hijos', 'Nosotras no tenemos hijos'] },
+            { id: 't7', type: 'translate', prompt: 'Wir haben keine Kinder.', answers: ['No tenemos hijos', 'Nosotros no tenemos hijos', 'Nosotras no tenemos hijos', 'No tenemos niños', 'Nosotros no tenemos niños', 'Nosotras no tenemos niños'], explain: 'Die eigenen Kinder sind **los hijos** (Söhne und Töchter, auch gemischt). **los niños** sind Kinder allgemein; „¿Tenéis niños?“ hört man umgangssprachlich aber auch.' },
             {
               id: 't8',
               type: 'cloze',

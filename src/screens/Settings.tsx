@@ -154,7 +154,7 @@ export default function Settings() {
       <section className="card">
         <h2>So gibst du Feedback</h2>
         <p>
-          <b>Lange auf einen Satz, eine Übung oder einen Abschnitt drücken.</b> Es öffnet sich ein Formular, in dem die markierte Stelle schon mitgeschickt wird.
+          <b>Lange auf einen Satz, eine Übung oder einen Abschnitt drücken.</b> Es öffnet sich ein Formular, in dem die markierte Stelle schon mitgeschickt wird. Auf Knöpfen und Eingabefeldern reagiert die Geste nicht, damit sie beim Tippen nicht stört. Drücke dort auf den Aufgabentext.
           Für allgemeines Feedback gibt es oben rechts den Button „Feedback“.
         </p>
       </section>

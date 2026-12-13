@@ -19,6 +19,9 @@ let active: SpeechRecognitionLite | null = null
 export const abortRecognition = () => active?.abort()
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
+/** Jeder Start/Abbruch erhöht den Zähler; Ereignisse älterer Erkennungen werden ignoriert. */
+let generation = 0
+
 export function useRecognition(tag: string) {
   const [heard, setHeard] = useState('')
   const [error, setError] = useState('')
@@ -27,12 +30,14 @@ export function useRecognition(tag: string) {
   const listen = async (attempt = 1): Promise<void> => {
     const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition
     if (!Ctor) return setError('Spracherkennung ist hier nicht verfügbar.')
+    const gen = ++generation
     stopSpeaking()
     active?.abort()
     setHeard('')
     setError('')
     setListening(true)
     await wait(300)
+    if (gen !== generation) return
     const r = new Ctor()
     r.lang = 'es-ES'
     r.interimResults = true
@@ -41,6 +46,7 @@ export function useRecognition(tag: string) {
     let got = false
     let retrying = false
     r.onresult = (e) => {
+      if (gen !== generation) return
       got = true
       let txt = ''
       for (let k = 0; k < e.results.length; k++) txt += e.results[k][0].transcript
@@ -48,6 +54,7 @@ export function useRecognition(tag: string) {
     }
     r.onerror = (e) => {
       log('erkennung-fehler', { tag, error: e.error, attempt, got })
+      if (gen !== generation) return
       if (e.error === 'aborted' && !got && attempt < 2) {
         retrying = true
         setTimeout(() => listen(attempt + 1), 400)
@@ -57,7 +64,7 @@ export function useRecognition(tag: string) {
     }
     r.onend = () => {
       if (active === r) active = null
-      if (!retrying) setListening(false)
+      if (!retrying && gen === generation) setListening(false)
     }
     active = r
     try {
@@ -69,7 +76,18 @@ export function useRecognition(tag: string) {
     }
   }
 
-  return { heard, error, listening, listen, reset: () => { setHeard(''); setError('') } }
+  /** Laufende Aufnahme abbrechen (ohne Auswertung). */
+  const cancel = () => {
+    generation++
+    active?.abort()
+    active = null
+    setHeard('')
+    setError('')
+    setListening(false)
+    log('erkennung-abgebrochen', { tag })
+  }
+
+  return { heard, error, listening, listen, cancel, reset: () => { setHeard(''); setError('') } }
 }
 
 const normWords = (s: string) =>

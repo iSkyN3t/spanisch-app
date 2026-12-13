@@ -229,7 +229,7 @@ function Order({ ex, locked, onDone }: { ex: Extract<Exercise, { type: 'order' }
 }
 
 function Speak({ ex, locked, onDone }: { ex: Extract<Exercise, { type: 'speak' }> } & Omit<BodyProps, 'ex'>) {
-  const { heard, error, listening, listen } = useRecognition(`uebung:${ex.id}`)
+  const { heard, error, listening, listen, cancel } = useRecognition(`uebung:${ex.id}`)
   const ok = heard ? matchWords(ex.es, heard) : []
   const score = ok.length ? ok.filter(Boolean).length / ok.length : 0
   useEffect(() => {
@@ -250,11 +250,16 @@ function Speak({ ex, locked, onDone }: { ex: Extract<Exercise, { type: 'speak' }
       {!locked && (
         <div className="row wrap">
           <button className="secondary" onClick={() => sayEs(ex.es)}>▶︎ Anhören</button>
-          {recognitionAvailable() && (
-            <button className="primary" disabled={listening} onClick={() => listen()}>
-              {listening ? 'Ich höre zu …' : '🎙 Sprechen'}
-            </button>
-          )}
+          {recognitionAvailable() &&
+            (listening ? (
+              <>
+                <button className="primary" disabled>Ich höre zu …</button>
+                <button className="secondary" onClick={cancel}>Abbrechen</button>
+                <button className="secondary" onClick={() => listen()}>Neu starten</button>
+              </>
+            ) : (
+              <button className="primary" onClick={() => listen()}>{heard ? '🎙 Nochmal sprechen' : '🎙 Sprechen'}</button>
+            ))}
           <button className="link" onClick={() => onDone({ correct: null, given: '', expected: '' })}>Gerade nicht sprechen</button>
         </div>
       )}

@@ -5,7 +5,9 @@ import { log, recentLog } from './log'
 
 export const REPO = 'iSkyN3t/spanisch-app'
 const QUEUE_KEY = 'feedback.queue'
-const LONG_PRESS_MS = 600
+const LONG_PRESS_MS = 900
+/** Auf Bedienelementen startet die Geste nicht (Tippen, Cursor verschieben, Akzent-Leiste). Feedback geht über den Text daneben. */
+const NO_GESTURE = 'input, textarea, select, button, a, label, [contenteditable]'
 
 export const CATEGORIES = ['Fehler im Inhalt', 'Zu schwer / zu leicht', 'Bug', 'Idee', 'Sonstiges'] as const
 
@@ -97,7 +99,10 @@ export function FeedbackProvider({ screen, children }: { screen: string; childre
       start.current = null
     }
     const down = (e: PointerEvent) => {
-      const el = (e.target as HTMLElement).closest<HTMLElement>('[data-fb]')
+      cancel()
+      const target = e.target as HTMLElement
+      if (!e.isPrimary || target.closest(NO_GESTURE)) return
+      const el = target.closest<HTMLElement>('[data-fb]')
       if (!el) return
       start.current = { x: e.clientX, y: e.clientY }
       timer.current = window.setTimeout(() => {
@@ -121,7 +126,13 @@ export function FeedbackProvider({ screen, children }: { screen: string; childre
     document.addEventListener('pointerup', cancel)
     document.addEventListener('pointercancel', cancel)
     document.addEventListener('click', click, true)
+    window.addEventListener('scroll', cancel, true)
+    document.addEventListener('selectionchange', cancel)
+    document.addEventListener('focusin', cancel)
     return () => {
+      window.removeEventListener('scroll', cancel, true)
+      document.removeEventListener('selectionchange', cancel)
+      document.removeEventListener('focusin', cancel)
       document.removeEventListener('pointerdown', down)
       document.removeEventListener('pointermove', move)
       document.removeEventListener('pointerup', cancel)
